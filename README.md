@@ -1,6 +1,241 @@
-# MovyMate
+<div align="center">
 
-A local, personal catalog of Indian films and documented Hindi editions from 1951 onward. Search a title, alternate name, cast member or director. Use [**Ask AI**](http://127.0.0.1:8501/#ask) for film questions, **For you** for recommendations and **Watchlist** for movies saved in this browser.
+# 🎬 MovyMate
+
+### Discover Movies Beyond Genres.
+
+An intelligent Indian movie discovery and recommendation platform powered by Machine Learning, Semantic Search and Local AI.
+
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
+![Machine Learning](https://img.shields.io/badge/Machine_Learning-FF6F00)
+![AI](https://img.shields.io/badge/Local_AI-7C3AED)
+![Version](https://img.shields.io/badge/Version-2.0.0-success)
+
+[Overview](#overview) • [Screenshots](#screenshots) • [Architecture](#system-architecture) • [Installation](#run-manually-on-windows) • [API](#api-endpoints)
+
+</div>
+
+![MovyMate Homepage](docs/screenshots/desktop.png)
+
+## Overview
+
+MovyMate helps users discover Indian movies through natural language queries, personalized recommendations, advanced filters and multi-source metadata verification.
+
+Users can explore movies by title, language, genre, director, cast, release year and documented Hindi audio availability.
+
+## Project Highlights
+
+| Metric | Value |
+|---|---:|
+| Cross-checked movie identities | 54,065 |
+| IMDb-linked movies | 53,924 |
+| Movies with Hindi audio evidence | 20,270 |
+| Movies with plot summaries | 1,646 |
+| Embedding dimensions | 384 |
+| Automated unit tests | 30 |
+
+> Statistics reflect the local database snapshot published on 18 December 2026. Counts may change after updates. Verification applies to movie identity and release year. Individual metadata fields may come from a single source.
+
+## Key Features
+
+- Natural language movie search
+- English, Hindi, Gujarati and Hinglish query support
+- Content-based personalized recommendations
+- Semantic movie discovery
+- Local AI-assisted recommendations
+- Multi-source title and year verification
+- Advanced genre, language and year filters
+- Hindi dubbed edition identification
+- Personal browser-based watchlist
+- Scheduled daily dataset updates
+- CSV exports and data quality auditing
+- Responsive desktop and mobile interface
+
+## Screenshots
+
+### AI Movie Assistant
+
+![Ask AI](docs/screenshots/ask.png)
+
+### Personalized Recommendations
+
+![Recommendations](docs/screenshots/picks.png)
+
+### Movie Details and Data Management
+
+| Movie Details | Data Dashboard |
+|---|---|
+| ![Details](docs/screenshots/film.png) | ![Exports](docs/screenshots/exports.png) |
+
+### Mobile Experience
+
+<div align="center">
+<img src="docs/screenshots/mobile.png" width="300" alt="Mobile homepage">
+<img src="docs/screenshots/ask-mobile.png" width="300" alt="Mobile AI assistant">
+</div>
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Backend | FastAPI, Uvicorn, Pydantic |
+| Frontend | HTML5, CSS3, JavaScript |
+| Database | SQLite |
+| Machine Learning | Scikit-learn, TF-IDF |
+| Artificial Intelligence | Multilingual E5, SmolLM2 |
+| Model Inference | ONNX Runtime |
+| Numerical Computing | NumPy |
+| Tokenization | Hugging Face Tokenizers |
+| Data Processing | Python CSV, JSON, SQL |
+| Automation | Windows Task Scheduler, PowerShell |
+| Testing | Unittest, HTTPX, Playwright |
+| Version Control | Git, GitHub |
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[Web Interface]
+    B --> C[FastAPI Backend]
+    C --> D[Movie Search]
+    C --> E[Recommendation Engine]
+    C --> F[AI Assistant]
+
+    D --> G[(SQLite Database)]
+    E --> G
+    F --> G
+
+    E --> H[TF-IDF Similarity]
+    F --> I[Multilingual E5]
+    F --> J[SmolLM2]
+
+    K[External Data Sources] --> L[Data Collection]
+    L --> M[Cleaning and Matching]
+    M --> N[Multi-Source Verification]
+    N --> G
+
+    O[Daily Scheduler] --> L
+    G --> P[CSV Exports]
+    G --> Q[Plot Embedding Index]
+    Q --> I
+```
+
+## AI and Machine Learning
+
+### Content-Based Recommendation
+
+The recommendation engine combines explicit user preferences with TF-IDF text similarity.
+
+| Preference | Points per match |
+|---|---:|
+| Genre | 40 |
+| Director | 35 |
+| Actor | 25 |
+| Text similarity bonus | Up to 30 |
+
+### Semantic Search
+
+Multilingual E5 converts available movie plots and user queries into numerical embeddings for similarity comparison.
+
+### Local Language Model
+
+SmolLM2-135M-Instruct can select a recommendation from retrieved movie records. Movie facts are populated from the catalog.
+
+### Example Queries
+
+- Who directed Chhello Show?
+- Recommend movies like Dangal.
+- Hindi comedy movies above 8 IMDb rating.
+- 3 Idiots jaisi comedy 2015 ke baad.
+- Gujarati movies released after 2018.
+- Movies about college friendship.
+
+## Data Sources
+
+| Source | Purpose |
+|---|---|
+| IMDb | Movie metadata, ratings and votes |
+| Wikidata | Film identity, languages and credits |
+| Indiancine.ma | Indian cinema archive metadata |
+| TMDB | Optional movie metadata enrichment |
+| CBFC Watch | Supporting Hindi certification evidence |
+| Original CSV | Matched movie descriptions and credits |
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Application homepage |
+| GET | `/api/catalog` | Catalog statistics |
+| GET | `/api/movies` | Search and recommendations |
+| GET | `/api/film/{movie_id}` | Movie details |
+| GET | `/api/people` | Actor and director suggestions |
+| GET | `/api/status` | Dataset update status |
+| POST | `/api/ask` | AI movie assistant |
+| POST | `/api/refresh` | Start a source refresh |
+| GET | `/download/{name}` | Download CSV exports |
+
+## Repository Structure
+
+```text
+MovyMate/
+├── app.py
+├── update_project.py
+├── schedule-daily.ps1
+├── requirements.txt
+├── requirements-dev.txt
+├── movymate/
+│   ├── __init__.py
+│   ├── ask.py
+│   ├── audit.py
+│   ├── exports.py
+│   ├── models.py
+│   ├── paths.py
+│   ├── pipeline.py
+│   ├── recommend.py
+│   ├── semantic.py
+│   ├── verification.py
+│   └── sources/
+├── web/
+├── tests/
+├── docs/
+│   └── screenshots/
+├── .gitignore
+└── README.md
+```
+
+## Dataset Requirements
+
+Generated datasets, downloaded models, local databases
+and private source files are excluded from this repository.
+
+A fresh installation requires a compatible
+`seed/original.csv` file before running the initial
+dataset build. This private file is not included in the
+public repository.
+
+## Future Improvements
+
+- Hybrid recommendation algorithms
+- Mood-based movie discovery
+- Personalized viewing history
+- Explainable AI recommendations
+- Expanded multilingual search
+- Cloud deployment with appropriate data permissions
+
+## Developer
+
+**Zeel Makwana**
+
+[GitHub Profile](https://github.com/Zeelmakwana)
+
+---
+
+## Developer Documentation
+
 
 ## Run manually on Windows
 
