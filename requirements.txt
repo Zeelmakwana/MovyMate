@@ -1,3 +1,6 @@
-streamlit
-pandas
-scikit-learn
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+scikit-learn>=1.4,<2
+onnxruntime>=1.24,<2
+tokenizers>=0.21,<1
+numpy>=1.26,<3
