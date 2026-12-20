@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MovyMate · Discover Indian movies</title>
+<meta name="theme-color" content="#fffaf1">
+<link rel="stylesheet" href="/assets/style.css"><link rel="icon" href="/assets/reel.svg">
+<script src="/assets/app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="/"><img alt="" src="/assets/reel.svg" width="36" height="36">Movy<span>Mate</span></a>
+<nav aria-label="Main">
+<button data-tab="explore" class="active"><i data-icon="compass"></i>Explore</button>
+<button data-tab="ask"><i data-icon="chat"></i>Ask AI</button>
+<button data-tab="picks"><i data-icon="sparkles"></i>For you</button>
+<button data-tab="saved"><i data-icon="bookmark"></i>Watchlist <small id="savedCount">0</small></button>
+</nav>
+<button id="health" title="Data sources, status and downloads"><span id="dot"></span><span id="updated">Checking updates</span><i data-icon="down"></i></button>
+</div></header>
+<main class="wrap">
+<section class="banner" id="hero">
+<div class="lead"><div class="eyebrow" id="kicker">Indian cinema &amp; Hindi editions</div>
+<h1 id="heading">Find your next <em>film.</em></h1>
+<div class="searchbox" role="search"><i data-icon="search"></i>
+<input id="search" type="search" aria-label="Search films, cast or directors" maxlength="120" placeholder="Search films, actors or directors…" autocomplete="off">
+<kbd>/</kbd></div>
+<form id="askForm" class="searchbox" hidden>
+<input id="question" type="text" required maxlength="300" aria-label="Ask MovyMate" autocomplete="off" placeholder="Describe a movie or ask a question…">
+<button id="askSubmit" type="submit">Ask <i data-icon="arrow"></i></button></form>
+</div></section>
+<section id="assistant" hidden>
+<div class="examples" aria-label="Example questions">
+<button>3 Idiots jaisi comedy, 2015 ke baad, IMDb 7 se upar</button>
+<button>Who directed Chhello Show?</button>
+<button>ગુજરાતી કોમેડી 2018 પછી</button>
+</div>
+<div id="answer" role="status" aria-live="polite"></div>
+</section>
+<div id="notice" role="status" hidden></div>
+<section id="taste" hidden>
+<div><h2>Your preferences</h2><p>Pick a genre, director or actor. Matches appear as you choose.</p></div>
+<div class="choose"><label>Genre<select id="favorite"><option value="">Choose a genre</option></select></label>
+<label>Director<input list="directors" id="director" placeholder="Type a name" autocomplete="off" maxlength="80"><datalist id="directors"></datalist></label>
+<label>Actor<input list="actors" id="actor" placeholder="Type a name" autocomplete="off" maxlength="80"><datalist id="actors"></datalist></label>
+<button id="find">Find matches <i data-icon="arrow"></i></button></div><div id="chosen"></div>
+</section>
+<section class="tools" aria-label="Filter movies">
+<div class="filters">
+<label class="field"><i data-icon="globe"></i><select id="language" aria-label="Language"><option value="">All languages</option></select><i data-icon="down"></i></label>
+<label class="field" id="genreFilter"><i data-icon="layers"></i><select id="genre" aria-label="Genre"><option value="">All genres</option></select><i data-icon="down"></i></label>
+<div class="yearbox"><button class="field" id="years" aria-expanded="false"><i data-icon="calendar"></i><span id="yearText">All years</span><i data-icon="down"></i></button>
+<form id="range" hidden><div class="pair"><label>From<select id="first"></select></label><label>To<select id="last"></select></label></div>
+<div id="yearcuts"></div><button>Apply years</button></form></div>
+<label class="switch"><input type="checkbox" id="hindi"><span></span>Hindi audio</label>
+<button id="clear" hidden>Reset</button>
+</div>
+<button id="data" class="textbtn"><i data-icon="database"></i>Data &amp; exports</button>
+</section>
+<section class="results">
+<div class="line"><h2 id="resultTitle">Explore films</h2><span id="total" aria-live="polite"></span>
+<label class="sort"><i data-icon="sort"></i><select id="order" aria-label="Sort films"><option value="popular">Most voted</option><option value="rating">Top rated · 1k+ votes</option><option value="new">Newest year</option><option value="az">Title A–Z</option></select><i data-icon="down"></i></label></div>
+<div class="board" id="board">
+<div class="film labels"><span>#</span><span>Film</span><span>Year</span><span>Language</span><span>Genre</span><span>IMDb</span><span></span></div>
+<div id="items" aria-live="polite"></div>
+</div>
+<div id="empty" hidden></div>
+<div id="pages" hidden><button id="prev"><i data-icon="left"></i>Previous</button><span id="page"></span><button id="next">Next<i data-icon="right"></i></button></div>
+</section>
+<footer><span>Information courtesy of <a href="https://www.imdb.com/" target="_blank" rel="noopener">IMDb</a>. Used with permission.</span><button id="sources">Sources &amp; methodology</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="modalHead"><button aria-label="Close" id="close"><i data-icon="close"></i></button></div><article id="content"></article></dialog>
+<div role="status" id="toast" hidden></div>
+</body></html>

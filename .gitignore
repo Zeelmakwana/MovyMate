@@ -1,26 +1,34 @@
-# Python
+# Generated Python files and local settings
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
-.Python
-env/
-venv/
+.venv/
 .env
-*.egg-info/
-dist/
-build/
+.pytest_cache/
+.ruff_cache/
 
-# Streamlit
-.streamlit/
+# Local catalog, exports, backups, downloads and SQLite sidecars
+/data/
+/.source-cache/
+*.sqlite3*
 
-# IDE
+# IDE and OS files
 .vscode/
 .idea/
-
-# OS
 .DS_Store
 Thumbs.db
 
-# Jupyter
-.ipynb_checkpoints/
+
+# Private dataset
+/seed/
+
+# Local documentation
+/output/
+
+# AI models
+*.onnx
+*.npz
+
+# Logs and local backups
+*.log
+*.zip
+
