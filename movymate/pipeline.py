@@ -1,5 +1,4 @@
 """Build and publish the searchable catalog from current sources."""
-import csv
 import json
 import re
 import sqlite3
@@ -11,6 +10,7 @@ from .audit import validate
 from .paths import CACHE, DATABASE, SEED, TMDB_DATABASE
 from .sources.imdb import download as download_imdb, read_films
 from .sources.public import CACHE_MODE, archive_rows, certificate_rows, wikidata_rows
+from .sources.seed import seed_rows
 from .verification import ISO_LANG, duration_minutes, language_names, normalize, plot, verify, year_of
 
 FIRST = 1951
@@ -226,12 +226,11 @@ def add_certificates(cat,rows):
 def add_local(cat):
     # Keep the user's text and credits on positively matched films. Unconfirmed seed entries
     # remain available in the original CSV and the review list.
-    with SEED.open(encoding="utf-8-sig",newline="") as file:
-        for r in csv.DictReader(file):
-            imdb=imdb_id(r["movie_id"])
-            cat.add("Project CSV",imdb,"",r["movie_name"],year_of(r["year"]),{"imdb":imdb},
-                    genres=r["genre"].split(","),directors=r["director"].split(","),
-                    cast=r["cast"].split(","),overview=r["overview"],eligible=False)
+    for r in seed_rows(SEED):
+        imdb=imdb_id(r["movie_id"])
+        cat.add("Project CSV",imdb,"",r["movie_name"],year_of(r["year"]),{"imdb":imdb},
+                genres=r["genre"].split(","),directors=r["director"].split(","),
+                cast=r["cast"].split(","),overview=r["overview"],eligible=False)
     if TMDB_DATABASE.is_file():
         with closing(sqlite3.connect(TMDB_DATABASE)) as db:
             db.row_factory=sqlite3.Row
@@ -266,6 +265,9 @@ def publish(cat, path, feeds=()):
         before = db.execute("SELECT count(*) FROM checks").fetchone()[0]
         if before and len(cat.films) < before * 0.90:
             raise ValueError("Over 10% of checked films disappeared. Previous catalog retained.")
+        if db.execute("SELECT 1 FROM sources WHERE source='Project CSV' LIMIT 1").fetchone():
+            if not any(source == "Project CSV" for film in cat.films for source, _ in film["sources"]):
+                raise ValueError("All local CSV matches disappeared. Check seed/original.csv. Previous catalog retained.")
         old = dict(db.execute("SELECT name,records FROM feeds"))
         for source, count, _ in feeds:
             if count < 0.85 * old.get(source, 0):

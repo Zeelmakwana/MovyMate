@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 
 from ..paths import CACHE
 
-AGENT = "IndianFilmCatalog/2.0 (film metadata research; https://github.com/Zeelmakwana/Movie-Recommendation-System)"
+AGENT = "MovyMate/2.0 (film metadata research; https://github.com/Zeelmakwana/MovyMate)"
 ARCHIVE = "https://indiancine.ma/api/"
 WD = "https://query-next.wikidata.org/sparql"
 CBFC = "https://raw.githubusercontent.com/diagram-chasing/censor-board-cuts/master/data/raw/"

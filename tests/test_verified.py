@@ -13,7 +13,7 @@ import app
 from movymate.audit import validate
 from movymate.exports import export, IMDB_CSV
 from movymate.sources.imdb import read_films
-from movymate.pipeline import Catalog, publish, add_wikidata, add_archive
+from movymate.pipeline import Catalog, publish, add_wikidata, add_archive, add_local
 from movymate.verification import verify, duration_minutes, genres, language_names, normalize
 
 
@@ -33,6 +33,37 @@ def imdb(**options):
 
 
 class VerificationTests(unittest.TestCase):
+    def test_optional_csv_and_protection_against_losing_existing_plots(self):
+        with tempfile.TemporaryDirectory() as folder:
+            seed = Path(folder) / "original.csv"
+            database = Path(folder) / "catalog.sqlite3"
+            with patch("movymate.pipeline.SEED", seed), patch(
+                    "movymate.pipeline.TMDB_DATABASE", Path(folder) / "missing.sqlite3"):
+                def rebuild():
+                    cat = sample()
+                    add_local(cat)
+                    cat.films = verify(cat, imdb())
+                    publish(cat, database)
+
+                rebuild()
+                seed.write_text("movie_id,movie_name,year,genre,overview,director,cast\n"
+                                "tt1234567,Example Show,2021,Drama,Example plot,Director A,Asha\n",
+                                encoding="utf-8")
+                rebuild()
+                seed.unlink()
+                with self.assertRaisesRegex(ValueError, "local CSV matches disappeared"):
+                    rebuild()
+                with closing(sqlite3.connect(database)) as db:
+                    self.assertEqual(db.execute("SELECT overview FROM movies").fetchone()[0], "Example plot")
+                    self.assertEqual(validate(db), 1)
+
+    def test_malformed_csv_is_not_silently_skipped(self):
+        with tempfile.TemporaryDirectory() as folder:
+            seed = Path(folder) / "original.csv"
+            seed.write_text("movie_id,movie_name\ntt1234567,Example Show\n", encoding="utf-8")
+            with patch("movymate.pipeline.SEED", seed), self.assertRaisesRegex(ValueError, "missing columns"):
+                add_local(sample())
+
     def test_display_names_keep_source_evidence_intact(self):
         cat = Catalog()
         for source in ["Wikidata", "Indiancine.ma"]:

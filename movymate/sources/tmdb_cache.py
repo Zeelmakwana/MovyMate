@@ -1,9 +1,9 @@
 """Storage and identifier checks for the optional TMDB feed."""
-import csv
 import sqlite3
 
 from ..paths import SEED, TMDB_DATABASE
 from ..verification import plot, year_of
+from .seed import seed_rows
 
 
 def connect(path=TMDB_DATABASE):
@@ -35,13 +35,12 @@ def initialize(path=TMDB_DATABASE, seed=SEED):
                 singleton INTEGER PRIMARY KEY CHECK(singleton=1), version INTEGER NOT NULL,
                 last_daily TEXT, history_before TEXT
             )""")
-            with seed.open(encoding="utf-8-sig", newline="") as file:
-                for r in csv.DictReader(file):
-                    db.execute("""INSERT INTO movies
-                        (imdb_id, movie_name, year, genre, overview, director, cast, seed)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, 1)""",
-                        (r["movie_id"].strip(), r["movie_name"].strip(), year_of(r["year"]),
-                         r["genre"].strip(), plot(r["overview"]), r["director"].strip(), r["cast"].strip()))
+            for r in seed_rows(seed):
+                db.execute("""INSERT INTO movies
+                    (imdb_id, movie_name, year, genre, overview, director, cast, seed)
+                    VALUES (?, ?, ?, ?, ?, ?, ?, 1)""",
+                    (r["movie_id"].strip(), r["movie_name"].strip(), year_of(r["year"]),
+                     r["genre"].strip(), plot(r["overview"]), r["director"].strip(), r["cast"].strip()))
             db.execute("INSERT INTO state(singleton,version) VALUES (1,1)")
     finally:
         db.close()
